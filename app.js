@@ -93,18 +93,10 @@
   }
 
   function say(t, now) {
-    if (!t) return;
-    if (window.__rost && window.__rost(t, !!now)) return;
-    try {
-      if (!('speechSynthesis' in window)) return;
-      if (now) speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(t);
-      u.lang = 'sv-SE'; u.rate = 0.9; u.pitch = 1.05;
-      var v = speechSynthesis.getVoices().filter(function (x) { return /^sv/i.test(x.lang); })[0];
-      if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
+  /* rösten är en inspelad mp3-fil (Shipholm TTS) – saknas den är appen tyst */
+  if (!t) return;
+  if (window.__rost && window.__rost(t)) return;
+}
 
   /* ---------------- layout ---------------- */
 
