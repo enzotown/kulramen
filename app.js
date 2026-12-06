@@ -12,6 +12,11 @@
 (function () {
   'use strict';
 
+  /* Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode.
+     A round is one number to show; its result is 100 when it was shown without a
+     "Prova igen!", else 0. The party sends nothing. */
+  const report = (name, value) => window.skolappar?.event(name, value);
+
   var cv = document.getElementById('c');
   var ctx = cv.getContext('2d');
   var errs = [];
@@ -188,6 +193,7 @@
     G.idle = 0; G.idleSedan = 0; G.felAntal = 0; G.hint = false; G.hintT = 0; G.saForAntal = -1;
     G.skaka = 0;
     layout();
+    report('round_start');
     say('Visa ' + TAL[G.mal] + ' kular.', true);
   }
 
@@ -230,6 +236,7 @@
   function ratt() {
     G.fas = 'ratt';
     G.klarT = 0;
+    report('round_done', G.felAntal ? 0 : 100);
     G.klarT0 = performance.now();
     G.stjarnor = Math.min(MALS.length, G.runda + 1);
     pling();
@@ -678,6 +685,7 @@
         if (G.idle > 2.4 && G.saForAntal !== n) {
           G.saForAntal = n;
           G.felAntal++;
+          report('hint');
           say(TALSTOR[n] + '. Prova igen!');
           nej();
           if (G.felAntal >= 2) {
